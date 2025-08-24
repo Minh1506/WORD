@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Người Dùng</title>
+</head>
+<body>
+    <h2>Thêm Người Dùng</h2>
+    <form id="user-form">
+        <input type="text" id="name" placeholder="Nhập tên" required>
+        <button type="submit">Gửi</button>
+    </form>
+    
+    <h2>Danh Sách Người Dùng</h2>
+    <ul id="user-list"></ul>
+
+    <script>
+       const API_URL = "https://jsonplaceholder.typicode.com/users";
+
+// 🟢 Create (Thêm user)
+async function createUser(user) {
+    const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(user),
+    });
+    const data = await res.json();
+    console.log("User created:", data);
+}
+
+// 🔵 Read (Lấy danh sách user)
+async function readUsers() {
+    const res = await fetch(API_URL);
+    const data = await res.json();
+    console.log("Users:", data);
+}
+
+// 🟡 Update (Cập nhật user)
+async function updateUser(id, updatedUser) {
+    const res = await fetch(`${API_URL}/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updateUser),
+    });
+    const data = await res.json();
+    console.log("User updated:", data);
+}
+
+// 🔴 Delete (Xóa user)
+async function deleteUser(id) {
+    await fetch(`${API_URL}/${id}`, { 
+        method: "DELETE" 
+    });
+    console.log("User deleted:", id);
+}
+
+// 🚀 Thử nghiệm CRUD
+createUser({ name: "John Doe", email: "john@example.com" });
+readUsers();
+updateUser(1, { name: "Updated Name", email: "updated@example.com" });
+deleteUser(1);
+
+    </script>
+</body>
+</html>
